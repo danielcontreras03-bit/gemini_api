@@ -2,13 +2,13 @@ import os
 from google import genai
 from dotenv import load_dotenv
 
-# Carga de variables de entorno (por si acaso)
+# Carga de variables de entorno desde el archivo .env
 load_dotenv()
 
-# Inicializa el cliente de Gemini DIRECTAMENTE con tu clave real
-# (Reemplaza lo que está entre comillas con tu clave larga real de Google AI Studio)
-cliente = genai.Client(GEMINI_API_KEY)
+clave_api = os.getenv("GEMINI_API_KEY")
 
+# Inicializa el cliente usando la variable que acabamos de leer
+cliente = genai.Client(api_key=clave_api)
 def ejecutar_consulta():
     print("🚀 Ejecutando consulta a Gemini...")
     
